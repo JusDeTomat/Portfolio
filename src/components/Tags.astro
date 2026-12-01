@@ -1,0 +1,7 @@
+---
+const { tags } = Astro.props as { tags: string[] };
+---
+
+<ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+  {tags.map((t) => <li>{t}</li>)}
+</ul>

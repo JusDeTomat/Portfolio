@@ -1,0 +1,44 @@
+---
+import { profile } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="top" class="container-page pt-20 pb-24 sm:pt-32 sm:pb-32">
+  <p class="eyebrow flex items-center gap-2">
+    <span class="relative flex size-2">
+      <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:hidden"></span>
+      <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+    </span>
+    {profile.role}
+  </p>
+
+  <h1 class="mt-6 text-5xl font-semibold tracking-[-0.035em] text-balance sm:text-7xl md:text-8xl">
+    {profile.firstName}<br />
+    <span class="text-faint">{profile.lastName}</span>
+  </h1>
+
+  <p class="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-xl">
+    {profile.tagline}
+  </p>
+
+  <div class="mt-10 flex flex-wrap items-center gap-3">
+    <a
+      href="#projets"
+      class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent"
+    >
+      Voir mes projets
+      <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-0.5" />
+    </a>
+    <a
+      href={profile.github}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-medium transition hover:border-ink"
+    >
+      <Icon name="github" /> GitHub
+    </a>
+    <span class="ml-1 inline-flex items-center gap-1.5 text-sm text-muted">
+      <Icon name="pin" /> {profile.location}
+    </span>
+  </div>
+</section>

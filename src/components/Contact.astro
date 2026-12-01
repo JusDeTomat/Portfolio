@@ -1,0 +1,62 @@
+---
+import { profile } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="contact" class="border-t border-line py-24 sm:py-32">
+  <div class="container-page">
+    <div class="reveal">
+      <p class="eyebrow"><span class="text-accent">04</span> / Contact</p>
+      <h2 class="mt-4 max-w-3xl text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
+        Un projet, une question, ou juste envie d'échanger&nbsp;?
+      </h2>
+      <p class="mt-6 max-w-xl text-lg text-muted">
+        Le plus simple est de m'écrire un mail, je réponds rapidement.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent"
+        >
+          <Icon name="mail" />
+          {profile.email}
+        </a>
+        <button
+          type="button"
+          data-copy={profile.email}
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-3 text-sm font-medium transition hover:border-ink"
+        >
+          <span data-label class="inline-flex items-center gap-2"><Icon name="copy" /> Copier</span>
+          <span data-done hidden class="inline-flex items-center gap-2 text-accent"><Icon name="check" /> Copié</span>
+        </button>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-3 text-sm font-medium transition hover:border-ink"
+        >
+          <Icon name="github" /> {profile.githubHandle}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Seul JavaScript du site : copier l'adresse mail
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+      } catch {
+        return;
+      }
+      const label = btn.querySelector<HTMLElement>('[data-label]')!;
+      const done = btn.querySelector<HTMLElement>('[data-done]')!;
+      label.hidden = true;
+      done.hidden = false;
+      setTimeout(() => ((label.hidden = false), (done.hidden = true)), 1800);
+    });
+  });
+</script>
