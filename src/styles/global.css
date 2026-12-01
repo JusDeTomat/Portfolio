@@ -23,6 +23,21 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    isolation: isolate;
+  }
+  /* Fond blanc non uni : halos chauds très doux + grain léger, fixé derrière le contenu */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(60rem 40rem at 85% -10%, rgb(217 58 63 / 0.06), transparent 70%),
+      radial-gradient(50rem 40rem at -10% 40%, rgb(214 196 170 / 0.22), transparent 70%),
+      radial-gradient(50rem 35rem at 100% 100%, rgb(190 200 215 / 0.18), transparent 70%),
+      #fcfbf8;
   }
   ::selection {
     @apply bg-accent text-white;
